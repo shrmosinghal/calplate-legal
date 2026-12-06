@@ -35,9 +35,10 @@
 <h2>3. What we collect</h2>
 <div class="wrap"><table>
 <tr><th>Information</th><th>Examples</th><th>Why</th></tr>
-<tr><td>Account</td><td>Email address, password (stored only in encrypted, hashed form)</td><td>To create your account and keep your data safe and available on any phone</td></tr>
+<tr><td>Account</td><td>Email address and password (stored only in encrypted, hashed form), or, if you choose "Continue with Google", your name, email address and profile picture from Google (we never see your Google password)</td><td>To create your account and keep your data safe and available on any phone</td></tr>
 <tr><td>Profile</td><td>Birthday, sex, height, weight, target weight, goal, pace, activity level, diet preference, language, units, time zone</td><td>To calculate your calorie and nutrient targets</td></tr>
 <tr><td>Health focus <em>(optional, sensitive)</em></td><td>Areas you choose to keep an eye on, such as blood sugar or blood pressure</td><td>To adjust your daily guides (for example, sugar or salt limits). Only collected if you choose it</td></tr>
+<tr><td>Meal plans</td><td>Fridge photos you take, the ingredient list you confirm, your meal preferences (eating style, dietary needs, allergens, dislikes, cuisines, cooking time, kitchen appliances, meal mood), and the meal plans we create</td><td>To suggest weekly meals that fit your targets and diet</td></tr>
 <tr><td>Food log</td><td>Meal photos you take, descriptions you type, foods, amounts and nutrition, barcodes you scan</td><td>To estimate nutrition and show your log, totals and progress</td></tr>
 <tr><td>Progress</td><td>Weight entries and water intake</td><td>To show your progress and update your targets</td></tr>
 <tr><td>Usage counts</td><td>How many AI scans you used today, and AI token counts (no food content)</td><td>To apply fair daily limits and manage costs</td></tr>
@@ -47,10 +48,12 @@
 
 <h2>4. How AI is used</h2>
 <p>When you scan a meal, scan a nutrition label, describe a meal or rename a food, the photo or text is sent securely to <strong>Anthropic</strong> (the company behind the Claude AI models) to estimate the foods, portions and nutrition. Anthropic processes this on our behalf as a service provider. Under Anthropic's commercial terms, data sent through its API is not used to train its models. AI estimates can be wrong; you can always edit the results.</p>
+<p>When you use the meal planner, your fridge photo is sent to Anthropic to list the ingredients and is <strong>deleted from our storage straight after</strong>. Your ingredient list, meal preferences (including allergens) and nutrition targets are sent to Anthropic to create the plan. Plans are stored in your account until you delete them or your account.</p>
 
 <h2>5. Who we share data with</h2>
 <p>We share data only with service providers that help us run CalPlate, and only what they need:</p>
 <ul>
+<li><strong>Google</strong>: only if you choose "Continue with Google", to confirm who you are and share your name, email address and profile picture with us.</li>
 <li><strong>Supabase</strong>: secure hosting of your account, database and private photo storage (servers in the Asia-Pacific region, Mumbai, India).</li>
 <li><strong>Anthropic</strong>: AI nutrition estimates from your photos and text (USA).</li>
 <li><strong>Open Food Facts</strong>: when you scan a barcode, only the barcode number is used to look up the product. No personal data is sent.</li>
