@@ -19,6 +19,7 @@
   <h1 id="title">You're signed in ✓</h1>
   <p id="msg">Tap the button to go back to CalPlate.</p>
   <a class="btn" id="go" href="#">Return to CalPlate</a>
+  <p style="margin:16px 0 0;font-size:13px"><a id="alt" href="#" style="color:#2563EB">Not working? Tap here instead</a></p>
 </div>
 <script>
   // Hands the Google sign-in result back to the CalPlate app. Only app links
@@ -38,10 +39,21 @@
       document.getElementById('msg').className = 'err';
       document.getElementById('msg').textContent = 'Go back to CalPlate and try again.';
     }
+    // Android: an intent:// link names the exact app to open, which Chrome
+    // allows even when it ignores plain calplate:// or exp:// links.
+    var m = link.match(/^([a-z]+):\/\/(.*)$/);
+    var packages = { calplate: 'com.mohit.calplate', exp: 'host.exp.exponent', exps: 'host.exp.exponent' };
+    var isAndroid = /Android/i.test(navigator.userAgent);
+    var open = link;
+    if (isAndroid && m && packages[m[1]]) {
+      open = 'intent://' + m[2] + '#Intent;scheme=' + m[1] + ';package=' + packages[m[1]] + ';end';
+    }
     var btn = document.getElementById('go');
-    btn.href = link;
+    btn.href = open;
+    var alt = document.getElementById('alt');
+    alt.href = link;
     // Try automatically; if the browser blocks it, the button works on tap.
-    setTimeout(function () { window.location.href = link; }, 150);
+    setTimeout(function () { window.location.href = open; }, 150);
   })();
 </script>
 </body>
